@@ -1,0 +1,61 @@
+Kids-KBS Project: User Stories and Acceptance Criteria
+User Story 1: Select Quiz Settings
+As a student
+I want to select the subject, class, board, number of questions, and question difficulty level
+So that I can take a customized quiz suited to my learning preference and level
+Acceptance Criteria
+•	Given I am on the Selection Page,
+When I select the Subject, Class (1-12), Board (MP, CBSE, International), Number of Questions, and Difficulty Level (Easy, Medium, Hard),
+Then I should be able to submit these settings to start the quiz.
+•	Given I have selected invalid or incomplete input,
+When I attempt to proceed,
+Then the system should display appropriate validation error messages.
+
+------------
+
+User Story 2: Take Quiz Questions One-by-One
+As a quiz participant
+I want to view questions in MCQ format one at a time
+So that I can focus on answering each question individually in a KBC-style interface
+Acceptance Criteria
+•	Given I have started the quiz,
+When a question is displayed,
+Then I must see four answer options as radio buttons and subject/class/board info on the page.
+•	Given I have selected an answer,
+When I click Next,
+Then the system should save my answer and load the next question.
+•	Given I have not selected an answer,
+When I attempt to click Next,
+Then the Next button should be disabled or show a message to select an option first.
+•	Given I have reached the last question,
+When I answer and click Next,
+Then the system should direct me to the Results Page.
+
+------------
+
+User Story 3: View Quiz Results and Prize
+As a quiz participant
+I want to see my quiz results and winning prize in a KBC-like style
+So that I understand my performance and feel motivated by the prize shown
+Acceptance Criteria
+•	Given I completed the quiz,
+When I am on the Results Page,
+Then I should see the total correct answers, total questions, and a prize amount based on my performance.
+•	Given I am on the Results Page,
+When I view my results,
+Then the page should show celebratory messages and offer options to review answers or play again.
+
+------------
+
+User Story 4: Navigation and Session Management
+As a user
+I want to navigate smoothly between the selection, quiz, and results pages
+So that my quiz session is maintained without losing data during navigation
+Acceptance Criteria
+•	Given I have set quiz settings and started the quiz,
+When I navigate back and forth between questions,
+Then previously selected answers should be preserved.
+•	Given I complete or exit the quiz,
+When I restart the quiz,
+Then a new quiz session should begin based on fresh settings.
+

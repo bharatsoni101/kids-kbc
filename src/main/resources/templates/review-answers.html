@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Review Answers - Kids KBC</title>
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 30%, #0a1a3c 60%, #1a237e 100%);
+            color: #ffd700;
+            font-family: 'Orbitron', 'Montserrat', Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-top: 40px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #ffd700, 0 0 20px #0a1a3c;
+        }
+        .review-container {
+            background: rgba(10, 26, 60, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 0 30px #0a1a3c, 0 0 10px #ffd700 inset;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .question-block {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #ffd70044;
+        }
+        .question-text {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .options {
+            margin-bottom: 8px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+        .option.user {
+            background: #ffd70022;
+            border: 2px solid #ffd700;
+        }
+        .option.correct {
+            background: #c6ff00aa;
+            border: 2px solid #c6ff00;
+        }
+        .option.user.correct {
+            background: linear-gradient(90deg, #ffd700 60%, #c6ff00 100%);
+            border: 2px solid #ffd700;
+        }
+        .icon {
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+        .explanation {
+            font-size: 0.95em;
+            color: #fff;
+            margin-top: 6px;
+        }
+        .summary {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        a {
+            background: linear-gradient(90deg, #ffd700 0%, #fff700 100%);
+            color: #0a1a3c;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            box-shadow: 0 0 15px #ffd700, 0 0 5px #fff inset;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #ffd700, 0 0 10px #fff inset;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a, button[type="submit"]').forEach(function(btn) {
+                btn.addEventListener('mousedown', function() {
+                    btn.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', function() {
+                    btn.style.transform = 'scale(1.05)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    btn.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <h2>Review Your Answers</h2>
+    <div class="review-container">
+        <div class="summary">
+            <span th:if="${questions[0] != null}">
+                Subject: <span th:text="${questions[0].subject}"></span> |
+                Class: <span th:text="${questions[0].studentClass}"></span> |
+                Board: <span th:text="${questions[0].board}"></span> |
+                Difficulty: <span th:text="${questions[0].difficultyLevel}"></span>
+            </span>
+        </div>
+        <th:block th:each="question, qIdx : ${questions}">
+            <div class="question-block">
+                <div class="question-text">
+                    Q<span th:text="${qIdx.index + 1}"></span>. <span th:text="${question.questionText}"></span>
+                </div>
+                <div class="options">
+                    <th:block th:each="option, oIdx : ${question.options}">
+                        <div th:class="'option' +
+                            (${selectedAnswers[qIdx.index]} == oIdx.index ? ' user' : '') +
+                            (question.correctOptionIndex == oIdx.index ? ' correct' : '')">
+                            <span class="icon" th:if="${selectedAnswers[qIdx.index]} == oIdx.index">👤</span>
+                            <span class="icon" th:if="${question.correctOptionIndex == oIdx.index}">🏆</span>
+                            <span th:text="${option}"></span>
+                            <span th:if="${selectedAnswers[qIdx.index]} == oIdx.index && question.correctOptionIndex == oIdx.index" style="margin-left:8px;color:#0a1a3c;font-weight:bold;">(Your answer & Correct)</span>
+                            <span th:if="${selectedAnswers[qIdx.index]} == oIdx.index && question.correctOptionIndex != oIdx.index" style="margin-left:8px;color:#ff5252;font-weight:bold;">(Your answer)</span>
+                            <span th:if="${question.correctOptionIndex == oIdx.index && selectedAnswers[qIdx.index]} != oIdx.index" style="margin-left:8px;color:#388e3c;font-weight:bold;">(Correct answer)</span>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </th:block>
+        <a th:href="@{/quiz-settings}">Play Again</a>
+    </div>
+</body>
+</html>

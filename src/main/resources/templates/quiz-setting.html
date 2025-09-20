@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Quiz Settings</title>
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 30%, #0a1a3c 60%, #1a237e 100%);
+            color: #ffd700;
+            font-family: 'Orbitron', 'Montserrat', Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-top: 40px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #ffd700, 0 0 20px #0a1a3c;
+        }
+        form {
+            background: rgba(10, 26, 60, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 0 30px #0a1a3c, 0 0 10px #ffd700 inset;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        label {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 8px;
+            display: block;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #ffd700;
+            background: #1a237e;
+            color: #ffd700;
+            font-size: 1em;
+            box-shadow: 0 0 8px #0a1a3c inset;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: #fff;
+            box-shadow: 0 0 12px #ffd700;
+            outline: none;
+        }
+        button[type="submit"] {
+            background: linear-gradient(90deg, #ffd700 0%, #fff700 100%);
+            color: #0a1a3c;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 0;
+            box-shadow: 0 0 15px #ffd700, 0 0 5px #fff inset;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button[type="submit"]:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #ffd700, 0 0 10px #fff inset;
+        }
+        span[th\:errors] {
+            color: #ff5252;
+            font-size: 0.95em;
+            margin-top: 4px;
+            display: block;
+            text-shadow: 0 0 4px #fff;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.querySelector('button[type="submit"]');
+            if (btn) {
+                btn.addEventListener('mousedown', function() {
+                    btn.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', function() {
+                    btn.style.transform = 'scale(1.05)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    btn.style.transform = 'scale(1)';
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <h2>Select Quiz Settings</h2>
+    <form th:action="@{/quiz-settings}" th:object="${quizSettings}" method="post">
+        <div>
+            <label>Subject:</label>
+            <select th:field="*{subject}">
+                <option value="">Select</option>
+                <option value="Hindi">Hindi</option>
+                <option value="English">English</option>
+                <option value="Maths">Maths</option>
+                <option value="Science">Science</option>
+                <option value="Environmental Studies">Environmental Studies</option>
+                <option value="Sanskrit">Sanskrit</option>
+                <option value="Social Science">Social Science</option>
+            </select>
+            <span th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></span>
+        </div>
+        <div>
+            <label>Class:</label>
+            <input type="number" th:field="*{studentClass}" min="1" max="12" placeholder="Enter class (1-12)" />
+            <span th:if="${#fields.hasErrors('studentClass')}" th:errors="*{studentClass}"></span>
+        </div>
+        <div>
+            <label>Board:</label>
+            <select th:field="*{board}">
+                <option value="">Select</option>
+                <option value="MP">MP</option>
+                <option value="CBSE">CBSE</option>
+                <option value="International">International</option>
+            </select>
+            <span th:if="${#fields.hasErrors('board')}" th:errors="*{board}"></span>
+        </div>
+        <div>
+            <label>Number of Questions:</label>
+            <input type="number" th:field="*{numberOfQuestions}" min="3" max="10" placeholder="Enter class (3-10)"/>
+            <span th:if="${#fields.hasErrors('numberOfQuestions')}" th:errors="*{numberOfQuestions}"></span>
+        </div>
+        <div>
+            <label>Difficulty Level:</label>
+            <select th:field="*{difficultyLevel}">
+                <option value="">Select</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+            <span th:if="${#fields.hasErrors('difficultyLevel')}" th:errors="*{difficultyLevel}"></span>
+        </div>
+        <div>
+            <button type="submit">Start Quiz</button>
+        </div>
+    </form>
+</body>
+</html>

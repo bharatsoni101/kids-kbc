@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz - Kids KBC</title>
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 30%, #0a1a3c 60%, #1a237e 100%);
+            color: #ffd700;
+            font-family: 'Orbitron', 'Montserrat', Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-top: 40px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #ffd700, 0 0 20px #0a1a3c;
+        }
+        .form-container {
+            background: rgba(10, 26, 60, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 0 30px #0a1a3c, 0 0 10px #ffd700 inset;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        label {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .info {
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #ffd700;
+        }
+        .options label {
+            font-weight: normal;
+            color: #ffd700;
+            font-size: 1.1em;
+        }
+        input[type="radio"] {
+            accent-color: #ffd700;
+            margin-right: 8px;
+        }
+        .error {
+            color: #ff5252;
+            font-size: 1em;
+            margin-top: 4px;
+            text-shadow: 0 0 4px #fff;
+        }
+        button[type="submit"] {
+            background: linear-gradient(90deg, #ffd700 0%, #fff700 100%);
+            color: #0a1a3c;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 0;
+            box-shadow: 0 0 15px #ffd700, 0 0 5px #fff inset;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button[type="submit"]:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #ffd700, 0 0 10px #fff inset;
+        }
+        button[type="submit"]:disabled {
+            background: #ccc;
+            color: #888;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('nextBtn');
+            if (btn) {
+                btn.addEventListener('mousedown', function() {
+                    btn.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', function() {
+                    btn.style.transform = 'scale(1.05)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    btn.style.transform = 'scale(1)';
+                });
+            }
+        });
+        function enableNext() {
+            document.getElementById('nextBtn').disabled = false;
+        }
+    </script>
+</head>
+<body>
+    <h2>Question <span th:text="${currentIndex + 1}"></span> of <span th:text="${totalQuestions}"></span></h2>
+    <div class="form-container">
+        <div class="info">
+            Subject: <span th:text="${question.subject}"></span> |
+            Class: <span th:text="${question.studentClass}"></span> |
+            Board: <span th:text="${question.board}"></span> |
+            Difficulty: <span th:text="${question.difficultyLevel}"></span>
+        </div>
+        <form th:action="@{/quiz}" method="post">
+            <p th:text="${question.questionText}"></p>
+            <div class="options">
+                <th:block th:each="option, idx : ${question.options}">
+                    <label>
+                        <input type="radio" name="answer" th:value="${idx.index}" th:checked="${selectedAnswer} == ${idx.index}" onclick="enableNext()" />
+                        <span th:text="${option}"></span>
+                    </label><br/>
+                </th:block>
+            </div>
+            <div th:if="${error}" class="error" th:text="${error}"></div>
+            <div style="display: flex; gap: 16px; justify-content: center;">
+                <button type="submit" name="nav" value="prev" th:disabled="${currentIndex == 0}">Previous</button>
+                <button id="nextBtn" type="submit" name="nav" value="next" th:disabled="${selectedAnswer} == null">Next</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
